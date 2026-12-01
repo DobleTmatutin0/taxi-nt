@@ -7,6 +7,8 @@ public class Usuario {
     private String telefono;
     private String email;
     private Cliente cliente;
+    private List<Conductor> conductores;
+
 
 
     // ############################
@@ -36,7 +38,7 @@ public class Usuario {
     private void setTelefono(String telefono) {
         this.telefono = telefono;
     }
-    
+
     private void setEmail(String email) {
         this.email = email;
     }
@@ -50,21 +52,28 @@ public class Usuario {
     }
 
     private class Cliente {
+        private List<Viaje> viajes;
+
         public boolean enViaje {
 
         }
 
         public void agregarViaje(Viaje viaje) {
 
-        } 
-    
+        }
+
     }
 
     private class Conductor {
         private String licenciaConducir;
+        private List<Vehiculo> vehiculo;
+        private CategoriaVehiculo categoriaVehiculoActivo;
+        private EstadoConductor estadoConductor;
+        private List<Viaje> viajes;
+
 
         public void agregarVehiculo(Vehiculo vehiculo) {
-            
+
         }
     }
 }

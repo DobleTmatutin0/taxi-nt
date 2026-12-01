@@ -8,10 +8,11 @@ public class Vehiculo {
     private String patente;
     private String modelo;
     private int capacidadPasajeros;
+    private Ubicacion ubicacion;
 
+    private TipoServicio tipoServicio;
     private TipoVehiculo tipoVehiculo;
     private CategorioaVehiculo categorioaVehiculo;
-    private TipoServicio tipoServicio;
 
     public void agregarTipoServicio(TipoServicio tipoServicio) {
 
