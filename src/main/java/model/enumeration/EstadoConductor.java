@@ -1,6 +1,6 @@
 package model.enumeration;
 
-public enum EstadoConductor.java {
+public enum EstadoConductor {
     FUERA_DE_SERVICIO,
     DISPONIBLE,
     VIAJE_A_ORIGEN,
