@@ -1,10 +1,23 @@
 package model;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+
+import model.enumeration.CalificacionViaje;
+import model.enumeration.EstadoViaje;
+import model.enumeration.RolUsuario;
+
 public class Viaje {
     private UUID id;
     private String motivoCancelacion;
 
+    private RolUsuario rolCancela;
+    private Vehiculo vehiculo;
     private Servicio servicio;
+
+    private Usuario cliente;
+    private Usuario conductor;
 
     private CalificacionViaje calificacionConductor;
     private CalificacionViaje calificacionCliente;
@@ -12,12 +25,128 @@ public class Viaje {
     private Ubicacion destino;
     private List<RegistroViaje> registroViaje;
 
+    // #################################
+    // Getters
+    // #################################
+
+    public UUID getId() {
+		return id;
+	}
+
+	public String getMotivoCancelacion() {
+		return motivoCancelacion;
+	}
+
+	public RolUsuario getRolCancela() {
+		return rolCancela;
+	}
+
+	public Vehiculo getVehiculo() {
+		return vehiculo;
+	}
+
+	public Servicio getServicio() {
+		return servicio;
+	}
+
+	public Usuario getCliente() {
+	    return this.cliente;
+	}
+
+	public Usuario getConductor() {
+	    return this.conductor;
+	}
+
+	public CalificacionViaje getCalificacionConductor() {
+		return calificacionConductor;
+	}
+
+	public CalificacionViaje getCalificacionCliente() {
+		return calificacionCliente;
+	}
+
+	public Ubicacion getOrigen() {
+		return origen;
+	}
+
+	public Ubicacion getDestino() {
+		return destino;
+	}
+
+	public List<RegistroViaje> getRegistroViaje() {
+		return registroViaje;
+	}
+
+
+    // #################################
+    // Setters
+    // #################################
+
+    public void setId(UUID id) {
+		this.id = id;
+	}
+
+	public void setMotivoCancelacion(String motivoCancelacion) {
+		this.motivoCancelacion = motivoCancelacion;
+	}
+
+	public void setRolCancela(RolUsuario rolCancela) {
+		this.rolCancela = rolCancela;
+	}
+
+	public void setVehiculo(Vehiculo vehiculo) {
+		this.vehiculo = vehiculo;
+	}
+
+	public void setServicio(Servicio servicio) {
+		this.servicio = servicio;
+	}
+
+	public void setCliente(Usuario cliente) {
+	    this.cliente = cliente;
+	}
+
+	public void setConductor(Usuario conductor) {
+	    this.conductor = conductor;
+	}
+
+	public void setCalificacionConductor(CalificacionViaje calificacionConductor) {
+		this.calificacionConductor = calificacionConductor;
+	}
+
+	public void setCalificacionCliente(CalificacionViaje calificacionCliente) {
+		this.calificacionCliente = calificacionCliente;
+	}
+
+	public void setOrigen(Ubicacion origen) {
+		this.origen = origen;
+	}
+
+	public void setDestino(Ubicacion destino) {
+		this.destino = destino;
+	}
+
+	public void setRegistroViaje(List<RegistroViaje> registroViaje) {
+		this.registroViaje = registroViaje;
+	}
+
+
+    // #################################
+    // Class Methods
+    // #################################
+
+    public Viaje(Usuario cliente, Ubicacion origen, Ubicacion destino, Servicio servicio) {
+        this.setCliente(cliente);
+        this.setOrigen(origen);
+        this.setDestino(destino);
+        this.setServicio(servicio);
+    }
 
     public void solicitar(LocalDateTime fechaHora) {
 
     }
 
-    public void aceptar(LocalDateTime fechaHora; Usuario conductor) {
+    public void aceptar(LocalDateTime fechaHora, Usuario conductor) {
 
     }
 
@@ -25,7 +154,7 @@ public class Viaje {
 
     }
 
-    public void cancelar(LocalDateTime fechaHora; Usuario usuario; String motivo) {
+    public void cancelar(LocalDateTime fechaHora, Usuario usuario, String motivo) {
 
     }
 
@@ -35,12 +164,45 @@ public class Viaje {
 
     public EstadoViaje estadoActual() {
 
+        return EstadoViaje.ACEPTADO;
     }
 
 
     private class RegistroViaje {
         private LocalDateTime fechaHora;
         private EstadoViaje estadoViaje;
+
+
+        // #################################
+        // Getters
+        // #################################
+
+        public LocalDateTime getFechaHora() {
+			return fechaHora;
+		}
+		public EstadoViaje getEstadoViaje() {
+			return estadoViaje;
+		}
+
+
+        // #################################
+        // Setters
+        // #################################
+
+        public void setFechaHora(LocalDateTime fechaHora) {
+			this.fechaHora = fechaHora;
+		}
+		public void setEstadoViaje(EstadoViaje estadoViaje) {
+			this.estadoViaje = estadoViaje;
+		}
+
+        // #################################
+        // Class Methods
+        // #################################
+
+        public RegistroViaje() {
+
+        }
     }
 
 }
