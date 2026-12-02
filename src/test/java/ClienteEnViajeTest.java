@@ -1,4 +1,3 @@
-package md.test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -9,18 +8,18 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import md.modelo.CalificacionViaje;
-import md.modelo.CategoriaVehiculo;
-import md.modelo.Cliente;
-import md.modelo.EstadoConductor;
-import md.modelo.RolUsuario;
-import md.modelo.Servicio;
-import md.modelo.TipoServicio;
-import md.modelo.TipoVehiculo;
-import md.modelo.Ubicacion;
-import md.modelo.Usuario;
-import md.modelo.Vehiculo;
-import md.modelo.Viaje;
+import model.enumeration.CalificacionViaje;
+import model.enumeration.CategoriaVehiculo;
+// import model.Cliente;
+import model.enumeration.EstadoConductor;
+import model.enumeration.RolUsuario;
+import model.Servicio;
+import model.enumeration.TipoServicio;
+import model.enumeration.TipoVehiculo;
+import model.Ubicacion;
+import model.Usuario;
+import model.Vehiculo;
+import model.Viaje;
 
 class ClienteEnViajeTest {
 
@@ -34,14 +33,14 @@ class ClienteEnViajeTest {
     void setUp() {
         // Inicializamos el entorno básico
         ubicacion = new Ubicacion(-42.76, -65.03);
-        servicio = new Servicio("Estándar", 2000, 200, 100, 
-                TipoVehiculo.AUTO, CategoriaVehiculo.ESTANDAR, TipoServicio.PASAJEROS);
+        servicio = new Servicio("Estándar", 2000, 200, 100,
+            TipoVehiculo.AUTO, CategoriaVehiculo.ESTANDAR, TipoServicio.PASAJEROS);
 
         usuarioCliente = new Usuario("Sofía Alvarez", "+549113170528", "sofia.alvarez@email.com");
         usuarioCliente.cambiarRolActivo(RolUsuario.CLIENTE);
 
-        Vehiculo vehiculo = new Vehiculo("AB456DE", "Ford Focus", 4, 
-                TipoVehiculo.AUTO, CategoriaVehiculo.ESTANDAR, TipoServicio.PASAJEROS);
+        Vehiculo vehiculo = new Vehiculo("AB456DE", "Ford Focus", 4,
+            TipoVehiculo.AUTO, CategoriaVehiculo.ESTANDAR, TipoServicio.PASAJEROS);
         usuarioConductor = new Usuario("Ana Martinez", "+549118220576", "ana.martinez@email.com");
         usuarioConductor.altaConductor("B1-D1", vehiculo);
         usuarioConductor.cambiarRolActivo(RolUsuario.CONDUCTOR);
@@ -61,9 +60,9 @@ class ClienteEnViajeTest {
     @DisplayName("2. El cliente SI está en viaje cuando el estado es SOLICITADO")
     void testEnViajeEstadoSolicitado() {
         viaje.solicitar(LocalDateTime.now());
-        
-        assertTrue(usuarioCliente.getCliente().enViaje(), 
-                "Debería retornar true si el último viaje fue SOLICITADO.");
+
+        assertTrue(usuarioCliente.getCliente().enViaje(),
+            "Debería retornar true si el último viaje fue SOLICITADO.");
     }
 
     @Test
@@ -71,9 +70,9 @@ class ClienteEnViajeTest {
     void testEnViajeEstadoAceptado() {
         viaje.solicitar(LocalDateTime.now());
         viaje.aceptar(LocalDateTime.now(), usuarioConductor);
-        
-        assertTrue(usuarioCliente.getCliente().enViaje(), 
-                "Debería retornar true si el último viaje fue ACEPTADO.");
+
+        assertTrue(usuarioCliente.getCliente().enViaje(),
+            "Debería retornar true si el último viaje fue ACEPTADO.");
     }
 
     @Test
@@ -82,9 +81,9 @@ class ClienteEnViajeTest {
         viaje.solicitar(LocalDateTime.now());
         viaje.aceptar(LocalDateTime.now(), usuarioConductor);
         viaje.iniciar(LocalDateTime.now());
-        
-        assertTrue(usuarioCliente.getCliente().enViaje(), 
-                "Debería retornar true si el último viaje fue INICIADO (en curso).");
+
+        assertTrue(usuarioCliente.getCliente().enViaje(),
+            "Debería retornar true si el último viaje fue INICIADO (en curso).");
     }
 
     @Test
@@ -94,9 +93,9 @@ class ClienteEnViajeTest {
         viaje.aceptar(LocalDateTime.now(), usuarioConductor);
         viaje.iniciar(LocalDateTime.now());
         viaje.finalizar(LocalDateTime.now(), CalificacionViaje.EXCELENTE, CalificacionViaje.EXCELENTE);
-        
-        assertFalse(usuarioCliente.getCliente().enViaje(), 
-                "Debería retornar false una vez que el viaje fue FINALIZADO.");
+
+        assertFalse(usuarioCliente.getCliente().enViaje(),
+            "Debería retornar false una vez que el viaje fue FINALIZADO.");
     }
 
     @Test
@@ -104,9 +103,9 @@ class ClienteEnViajeTest {
     void testNoEnViajeEstadoCancelado() {
         viaje.solicitar(LocalDateTime.now());
         viaje.cancelar(LocalDateTime.now(), usuarioCliente, "Me arrepentí");
-        
-        assertFalse(usuarioCliente.getCliente().enViaje(), 
-                "Debería retornar false si el viaje fue CANCELADO.");
+
+        assertFalse(usuarioCliente.getCliente().enViaje(),
+            "Debería retornar false si el viaje fue CANCELADO.");
     }
 
     @Test
@@ -114,8 +113,8 @@ class ClienteEnViajeTest {
     void testNoEnViajeEstadoRechazado() {
         viaje.solicitar(LocalDateTime.now());
         viaje.rechazar(LocalDateTime.now());
-        
-        assertFalse(usuarioCliente.getCliente().enViaje(), 
-                "Debería retornar false si el viaje fue RECHAZADO.");
+
+        assertFalse(usuarioCliente.getCliente().enViaje(),
+            "Debería retornar false si el viaje fue RECHAZADO.");
     }
 }
