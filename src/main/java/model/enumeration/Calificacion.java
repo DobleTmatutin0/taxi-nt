@@ -1,6 +1,6 @@
 package model.enumeration;
 
-public enum CalificacionViaje {
+public enum Calificacion {
     NO_CALIFICADO,
     MALO,
     REGULAR,
