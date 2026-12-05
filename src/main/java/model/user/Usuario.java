@@ -90,12 +90,7 @@ public class Usuario {
     }
 
     public void cambiarRolActivo(RolUsuario rolNuevo) {
-        if(this.rolActivo == RolUsuario.CLIENTE) {
-            this.rolActivo = RolUsuario.CONDUCTOR;
-        }
-        else {
-            this.rolActivo = RolUsuario.CLIENTE;
-        }
+        this.setRolActivo(rolNuevo);
     }
 
 }
