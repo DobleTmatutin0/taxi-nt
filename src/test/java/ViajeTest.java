@@ -7,7 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import model.enumeration.CalificacionViaje;
+import model.enumeration.Calificacion;
 import model.enumeration.CategoriaVehiculo;
 import model.enumeration.EstadoConductor;
 import model.enumeration.EstadoViaje;
@@ -53,7 +53,7 @@ class ViajeTest {
         conductor.altaConductor("LIC-12345", vehiculo);
         // Ponemos al chofer en estado operativo para la simulación de aceptación
         conductor.cambiarRolActivo(RolUsuario.CONDUCTOR);
-        conductor.getConductor().setEstado(EstadoConductor.DISPONIBLE);
+        conductor.getConductor().setEstadoConductor(EstadoConductor.DISPONIBLE);
 
         // 4. Instanciar la unidad bajo prueba (SUT)
         viaje = new Viaje(cliente, origen, destino, servicio);
@@ -145,11 +145,11 @@ class ViajeTest {
         viaje.aceptar(LocalDateTime.now(), conductor);
         viaje.iniciar(LocalDateTime.now());
 
-        viaje.finalizar(LocalDateTime.now(), CalificacionViaje.EXCELENTE, CalificacionViaje.BUENO);
+        viaje.finalizar(LocalDateTime.now(), Calificacion.EXCELENTE, Calificacion.BUENO);
 
         assertEquals(EstadoViaje.FINALIZADO, viaje.estadoActual());
-        assertEquals(CalificacionViaje.EXCELENTE, viaje.getCalificacionCliente());
-        assertEquals(CalificacionViaje.BUENO, viaje.getCalificacionConductor());
+        assertEquals(Calificacion.EXCELENTE, viaje.getCalificacionCliente());
+        assertEquals(Calificacion.BUENO, viaje.getCalificacionConductor());
         assertEquals(EstadoConductor.DISPONIBLE, conductor.getConductor().getEstadoConductor(),
                 "El conductor debe quedar DISPONIBLE para nuevos viajes tras finalizar.");
     }

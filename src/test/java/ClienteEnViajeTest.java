@@ -8,9 +8,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import model.enumeration.CalificacionViaje;
+import model.enumeration.Calificacion;
 import model.enumeration.CategoriaVehiculo;
-// import model.Cliente;
 import model.enumeration.EstadoConductor;
 import model.enumeration.RolUsuario;
 import model.enumeration.TipoServicio;
@@ -19,6 +18,7 @@ import model.service.Servicio;
 import model.service.Ubicacion;
 import model.service.Vehiculo;
 import model.service.Viaje;
+import model.user.Cliente;
 import model.user.Usuario;
 
 class ClienteEnViajeTest {
@@ -44,7 +44,7 @@ class ClienteEnViajeTest {
         usuarioConductor = new Usuario("Ana Martinez", "+549118220576", "ana.martinez@email.com");
         usuarioConductor.altaConductor("B1-D1", vehiculo);
         usuarioConductor.cambiarRolActivo(RolUsuario.CONDUCTOR);
-        usuarioConductor.getConductor().setEstado(EstadoConductor.DISPONIBLE);
+        usuarioConductor.getConductor().setEstadoConductor(EstadoConductor.DISPONIBLE);
 
         viaje = new Viaje(usuarioCliente, ubicacion, ubicacion, servicio);
     }
@@ -92,7 +92,7 @@ class ClienteEnViajeTest {
         viaje.solicitar(LocalDateTime.now());
         viaje.aceptar(LocalDateTime.now(), usuarioConductor);
         viaje.iniciar(LocalDateTime.now());
-        viaje.finalizar(LocalDateTime.now(), CalificacionViaje.EXCELENTE, CalificacionViaje.EXCELENTE);
+        viaje.finalizar(LocalDateTime.now(), Calificacion.EXCELENTE, Calificacion.EXCELENTE);
 
         assertFalse(usuarioCliente.getCliente().enViaje(),
             "Debería retornar false una vez que el viaje fue FINALIZADO.");

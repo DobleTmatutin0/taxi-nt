@@ -79,7 +79,7 @@ class UsuarioRolTest {
         usuario.altaConductor("LIC-9999", vehiculo);
 
         // Forzamos un estado operativo simulando una acción del sistema
-        usuario.getConductor().setEstado(EstadoConductor.DISPONIBLE);
+        usuario.getConductor().setEstadoConductor(EstadoConductor.DISPONIBLE);
 
         assertThrows(IllegalStateException.class, () -> {
             usuario.cambiarRolActivo(RolUsuario.CONDUCTOR);
@@ -94,7 +94,7 @@ class UsuarioRolTest {
         // Primero pasamos a Conductor
         usuario.cambiarRolActivo(RolUsuario.CONDUCTOR);
         // El sistema lo pone DISPONIBLE para trabajar
-        usuario.getConductor().setEstado(EstadoConductor.DISPONIBLE);
+        usuario.getConductor().setEstadoConductor(EstadoConductor.DISPONIBLE);
 
         // El conductor decide volver a ser Cliente (apagar la app de conductor)
         usuario.cambiarRolActivo(RolUsuario.CLIENTE);
