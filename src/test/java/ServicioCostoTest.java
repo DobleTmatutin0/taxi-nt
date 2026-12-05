@@ -5,9 +5,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import model.enumeration.CategoriaVehiculo;
-import model.Servicio;
 import model.enumeration.TipoServicio;
 import model.enumeration.TipoVehiculo;
+import model.service.Servicio;
 
 class ServicioCostoTest {
 

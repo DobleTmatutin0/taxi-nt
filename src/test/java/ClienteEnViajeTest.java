@@ -13,13 +13,13 @@ import model.enumeration.CategoriaVehiculo;
 // import model.Cliente;
 import model.enumeration.EstadoConductor;
 import model.enumeration.RolUsuario;
-import model.Servicio;
 import model.enumeration.TipoServicio;
 import model.enumeration.TipoVehiculo;
-import model.Ubicacion;
-import model.Usuario;
-import model.Vehiculo;
-import model.Viaje;
+import model.service.Servicio;
+import model.service.Ubicacion;
+import model.service.Vehiculo;
+import model.service.Viaje;
+import model.user.Usuario;
 
 class ClienteEnViajeTest {
 

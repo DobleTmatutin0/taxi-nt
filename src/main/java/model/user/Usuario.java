@@ -1,11 +1,10 @@
-package model;
+package model.user;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import model.enumeration.CategoriaVehiculo;
-import model.enumeration.EstadoConductor;
 import model.enumeration.RolUsuario;
+import model.service.Vehiculo;
+
 
 public class Usuario {
     private String nombre;
@@ -13,7 +12,7 @@ public class Usuario {
     private String email;
 
     private Cliente cliente;
-    private List<Conductor> conductores;
+    private Conductor conductor;
     private RolUsuario rolActivo;
 
 
@@ -37,8 +36,8 @@ public class Usuario {
         return cliente;
     }
 
-    public Conductor getConductores() {
-        return conductores.getLast();
+    public Conductor getConductor() {
+        return conductor;
     }
 
     public RolUsuario getRolActivo() {
@@ -61,15 +60,15 @@ public class Usuario {
         this.email = email;
     }
 
-    public void setCliente(Cliente cliente) {
+    private void setCliente(Cliente cliente) {
         this.cliente = cliente;
     }
 
-    public void addConductor(Conductor conductor) {
-        this.conductores.add(conductor);
+    private void setConductor(Conductor conductor) {
+        this.conductor = conductor;
     }
 
-    public void setRolActivo(RolUsuario rolActivo) {
+    private void setRolActivo(RolUsuario rolActivo) {
         this.rolActivo = rolActivo;
     }
 
@@ -82,50 +81,21 @@ public class Usuario {
         this.setNombre(nombre);
         this.setTelefono(telefono);
         this.setEmail(email);
+        this.setRolActivo(RolUsuario.CLIENTE);
     }
 
-    public void altaConductor(String licencia, Vehiculo vehiculo) {
-
+    public void altaConductor(String licenciaConducir, Vehiculo vehiculo) {
+        Conductor conductor = new Conductor(licenciaConducir, vehiculo);
+        this.setConductor(conductor);
     }
 
     public void cambiarRolActivo(RolUsuario rolNuevo) {
-
-    }
-
-
-    // ############################
-    // Private Classes
-    // ############################
-
-    private class Cliente {
-        private List<Viaje> viajes = new ArrayList<>();
-
-        public boolean enViaje() {
-
-            return false;
+        if(this.rolActivo == RolUsuario.CLIENTE) {
+            this.rolActivo = RolUsuario.CONDUCTOR;
         }
-
-        public void agregarViaje(Viaje viaje) {
-
-        }
-
-    }
-
-    private class Conductor {
-        private String licenciaConducir;
-
-        private List<Vehiculo> vehiculo;
-        private CategoriaVehiculo categoriaVehiculoActivo;
-        private EstadoConductor estadoConductor;
-        private List<Viaje> viajes;
-
-
-        public void agregarVehiculo(Vehiculo vehiculo) {
-
-        }
-
-        public void agregarViaje(Viaje viaje) {
-
+        else {
+            this.rolActivo = RolUsuario.CLIENTE;
         }
     }
+
 }

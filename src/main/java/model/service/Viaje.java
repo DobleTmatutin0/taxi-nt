@@ -1,4 +1,4 @@
-package model;
+package model.service;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -7,6 +7,7 @@ import java.util.UUID;
 import model.enumeration.CalificacionViaje;
 import model.enumeration.EstadoViaje;
 import model.enumeration.RolUsuario;
+import model.user.Usuario;
 
 public class Viaje {
     private UUID id;
