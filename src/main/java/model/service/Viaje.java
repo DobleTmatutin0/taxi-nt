@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
-import model.enumeration.CalificacionViaje;
+import model.enumeration.Calificacion;
 import model.enumeration.EstadoViaje;
 import model.enumeration.RolUsuario;
 import model.user.Usuario;
@@ -20,8 +20,8 @@ public class Viaje {
     private Usuario cliente;
     private Usuario conductor;
 
-    private CalificacionViaje calificacionConductor;
-    private CalificacionViaje calificacionCliente;
+    private Calificacion calificacionConductor;
+    private Calificacion calificacionCliente;
     private Ubicacion origen;
     private Ubicacion destino;
     private List<RegistroViaje> registroViaje;
@@ -58,11 +58,11 @@ public class Viaje {
 	    return this.conductor;
 	}
 
-	public CalificacionViaje getCalificacionConductor() {
+	public Calificacion getCalificacionConductor() {
 		return calificacionConductor;
 	}
 
-	public CalificacionViaje getCalificacionCliente() {
+	public Calificacion getCalificacionCliente() {
 		return calificacionCliente;
 	}
 
@@ -111,11 +111,11 @@ public class Viaje {
 	    this.conductor = conductor;
 	}
 
-	public void setCalificacionConductor(CalificacionViaje calificacionConductor) {
+	public void setCalificacionConductor(Calificacion calificacionConductor) {
 		this.calificacionConductor = calificacionConductor;
 	}
 
-	public void setCalificacionCliente(CalificacionViaje calificacionCliente) {
+	public void setCalificacionCliente(Calificacion calificacionCliente) {
 		this.calificacionCliente = calificacionCliente;
 	}
 
@@ -155,6 +155,10 @@ public class Viaje {
 
     }
 
+    public void finalizar(LocalDateTime fechaHora, Calificacion calificacionConductor, Calificacion calificacionCliente) {
+
+    }
+
     public void cancelar(LocalDateTime fechaHora, Usuario usuario, String motivo) {
 
     }
@@ -164,8 +168,8 @@ public class Viaje {
     }
 
     public EstadoViaje estadoActual() {
-
-        return EstadoViaje.ACEPTADO;
+        EstadoViaje result = this.getRegistroViaje().getLast().getEstadoViaje();
+        return result;
     }
 
 

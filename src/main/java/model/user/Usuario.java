@@ -2,6 +2,8 @@ package model.user;
 
 import java.util.List;
 
+import model.enumeration.EstadoConductor;
+import model.enumeration.EstadoViaje;
 import model.enumeration.RolUsuario;
 import model.service.Vehiculo;
 
@@ -90,7 +92,43 @@ public class Usuario {
     }
 
     public void cambiarRolActivo(RolUsuario rolNuevo) {
+        if(rolNuevo == RolUsuario.CONDUCTOR) {
+            this.cambiarRolFromClienteToConductor(rolNuevo);
+        } else {
+            this.cambiarRolFromConductorToCliente(rolNuevo);
+        }
+    }
+
+    private void cambiarRolFromClienteToConductor(RolUsuario rolNuevo) {
+        if (
+            rolNuevo == RolUsuario.CONDUCTOR
+            && (
+                this.getConductor() == null
+                || this.getConductor().getEstadoConductor() != EstadoConductor.FUERA_DE_SERVICIO
+                || this.validarEstadoDelViaje(this.getCliente().getViaje().estadoActual()) == false
+            )
+        ) {
+            throw new IllegalStateException(
+                "El usuario no se encuentra dado de alta como conductor"
+            );
+        }
         this.setRolActivo(rolNuevo);
+    }
+
+    private void cambiarRolFromConductorToCliente(RolUsuario rolNuevo) {
+        this.getConductor().setEstadoConductor(EstadoConductor.FUERA_DE_SERVICIO);
+        this.setRolActivo(rolNuevo);
+    }
+
+    private boolean validarEstadoDelViaje(EstadoViaje estadoViaje){
+        if (
+            estadoViaje == EstadoViaje.SOLICITADO
+            || estadoViaje == EstadoViaje.ACEPTADO
+            || estadoViaje == EstadoViaje.INICIADO
+        ) {
+            return false;
+        }
+        return true;
     }
 
 }

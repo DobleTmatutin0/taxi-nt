@@ -50,7 +50,7 @@ public class Conductor {
 	private void setCategoriaVehiculoActivo(CategoriaVehiculo categoriaVehiculo) {
 		this.categoriaVehiculoActivo = categoriaVehiculo;
 	}
-	private void setEstadoConductor(EstadoConductor estadoConductor) {
+	public void setEstadoConductor(EstadoConductor estadoConductor) {
 		this.estadoConductor = estadoConductor;
 	}
 	private void setViajes(Viaje viaje) {
