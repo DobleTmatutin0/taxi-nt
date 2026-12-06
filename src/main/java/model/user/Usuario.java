@@ -1,6 +1,5 @@
 package model.user;
 
-import java.util.List;
 
 import model.enumeration.EstadoConductor;
 import model.enumeration.EstadoViaje;
@@ -13,7 +12,7 @@ public class Usuario {
     private String telefono;
     private String email;
 
-    private Cliente cliente;
+    private Cliente cliente = new Cliente();
     private Conductor conductor;
     private RolUsuario rolActivo;
 
@@ -94,22 +93,27 @@ public class Usuario {
     public void cambiarRolActivo(RolUsuario rolNuevo) {
         if(rolNuevo == RolUsuario.CONDUCTOR) {
             this.cambiarRolFromClienteToConductor(rolNuevo);
-        } else {
+        }
+        if (rolNuevo == RolUsuario.CLIENTE) {
             this.cambiarRolFromConductorToCliente(rolNuevo);
         }
     }
 
     private void cambiarRolFromClienteToConductor(RolUsuario rolNuevo) {
-        if (
-            rolNuevo == RolUsuario.CONDUCTOR
-            && (
-                this.getConductor() == null
-                || this.getConductor().getEstadoConductor() != EstadoConductor.FUERA_DE_SERVICIO
-                || this.validarEstadoDelViaje(this.getCliente().getViaje().estadoActual()) == false
-            )
-        ) {
+        if (this.getConductor() == null) {
             throw new IllegalStateException(
                 "El usuario no se encuentra dado de alta como conductor"
+            );
+        }
+        if (this.getConductor().getEstadoConductor() != EstadoConductor.FUERA_DE_SERVICIO) {
+            throw new IllegalStateException(
+                "Para cambiar el rol de Cliente a Conductor el Estado del Conductor debe ser 'fuera de servicio"
+            );
+        }
+
+        if (this.validarEstadoDelViaje(this.getCliente().getViaje().estadoActual()) == false) {
+            throw new IllegalStateException(
+                "No se puede efectuar el cambio de rol dado que el cliente tiene un viaje activo"
             );
         }
         this.setRolActivo(rolNuevo);
