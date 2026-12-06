@@ -25,6 +25,11 @@ public class Cliente {
     // Setters
     // ###############################
 
+    public void setViaje(Viaje viaje) {
+        this.viajes.add(viaje);
+    }
+
+
     // ###############################
     // Class Methods
     // ###############################
@@ -35,7 +40,7 @@ public class Cliente {
     }
 
     public void agregarViaje(Viaje viaje) {
-
+        this.setViaje(viaje);
     }
 
 }

@@ -1,6 +1,7 @@
 package model.service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -24,7 +25,7 @@ public class Viaje {
     private Calificacion calificacionCliente;
     private Ubicacion origen;
     private Ubicacion destino;
-    private List<RegistroViaje> registroViaje;
+    private List<RegistroViaje> registrosViaje = new ArrayList<>();
 
     // #################################
     // Getters
@@ -74,8 +75,8 @@ public class Viaje {
 		return destino;
 	}
 
-	public List<RegistroViaje> getRegistroViaje() {
-		return registroViaje;
+	public RegistroViaje getRegistroViaje() {
+		return registrosViaje.getLast();
 	}
 
 
@@ -128,7 +129,7 @@ public class Viaje {
 	}
 
 	public void setRegistroViaje(List<RegistroViaje> registroViaje) {
-		this.registroViaje = registroViaje;
+		this.registrosViaje = registroViaje;
 	}
 
 
@@ -141,10 +142,14 @@ public class Viaje {
         this.setOrigen(origen);
         this.setDestino(destino);
         this.setServicio(servicio);
+
+        this.cliente.getCliente().agregarViaje(this);
     }
 
     public void solicitar(LocalDateTime fechaHora) {
-
+        RegistroViaje result = new RegistroViaje(fechaHora);
+        result.setEstadoViaje(EstadoViaje.SOLICITADO);
+        this.registrosViaje.add(result);
     }
 
     public void aceptar(LocalDateTime fechaHora, Usuario conductor) {
@@ -168,7 +173,7 @@ public class Viaje {
     }
 
     public EstadoViaje estadoActual() {
-        EstadoViaje result = this.getRegistroViaje().getLast().getEstadoViaje();
+        EstadoViaje result = this.getRegistroViaje().getEstadoViaje();
         return result;
     }
 
@@ -178,15 +183,16 @@ public class Viaje {
         private EstadoViaje estadoViaje;
 
 
+
         // #################################
         // Getters
         // #################################
 
         public LocalDateTime getFechaHora() {
-			return fechaHora;
+			return this.fechaHora;
 		}
 		public EstadoViaje getEstadoViaje() {
-			return estadoViaje;
+			return this.estadoViaje;
 		}
 
 
@@ -205,7 +211,8 @@ public class Viaje {
         // Class Methods
         // #################################
 
-        public RegistroViaje() {
+        public RegistroViaje(LocalDateTime fechaHora) {
+            this.setFechaHora(fechaHora);
 
         }
     }
