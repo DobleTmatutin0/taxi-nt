@@ -75,8 +75,8 @@ public class Viaje {
 		return destino;
 	}
 
-	public RegistroViaje getRegistroViaje() {
-		return registrosViaje.getLast();
+	public List<RegistroViaje> getRegistrosViaje() {
+		return registrosViaje;
 	}
 
 
@@ -157,7 +157,9 @@ public class Viaje {
     }
 
     public void iniciar(LocalDateTime fechaHora) {
-
+        RegistroViaje result = new RegistroViaje(fechaHora);
+        result.setEstadoViaje(EstadoViaje.INICIADO);
+        this.registrosViaje.add(result);
     }
 
     public void finalizar(LocalDateTime fechaHora, Calificacion calificacionConductor, Calificacion calificacionCliente) {
@@ -169,11 +171,13 @@ public class Viaje {
     }
 
     public void rechazar(LocalDateTime fechaHora) {
-
+        RegistroViaje result = new RegistroViaje(fechaHora);
+        result.setEstadoViaje(EstadoViaje.RECHAZADO);
+        this.registrosViaje.add(result);
     }
 
     public EstadoViaje estadoActual() {
-        EstadoViaje result = this.getRegistroViaje().getEstadoViaje();
+        EstadoViaje result = this.getRegistrosViaje().getLast().getEstadoViaje();
         return result;
     }
 

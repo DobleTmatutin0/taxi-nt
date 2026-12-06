@@ -69,7 +69,7 @@ class ViajeTest {
         viaje.solicitar(ahora);
 
         assertEquals(EstadoViaje.SOLICITADO, viaje.estadoActual());
-        assertEquals(1, viaje.getRegistroViaje().size(), "Debería haber exactamente un hito en el historial.");
+        assertEquals(1, viaje.getRegistrosViaje().size(), "Debería haber exactamente un hito en el historial.");
         assertTrue(cliente.getCliente().enViaje(), "El cliente debería figurar en un viaje activo.");
     }
 
