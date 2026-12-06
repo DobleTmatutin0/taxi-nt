@@ -1,5 +1,6 @@
 package model.user;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import model.enumeration.CategoriaVehiculo;
@@ -10,7 +11,7 @@ import model.service.Viaje;
 public class Conductor {
     private String licenciaConducir;
 
-    private List<Vehiculo> vehiculos;
+    private List<Vehiculo> vehiculos = new ArrayList<>();
     private CategoriaVehiculo categoriaVehiculoActivo;
     private EstadoConductor estadoConductor;
     private List<Viaje> viajes;
