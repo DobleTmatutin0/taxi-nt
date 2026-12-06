@@ -111,7 +111,7 @@ public class Usuario {
             );
         }
 
-        if (this.validarEstadoDelViaje(this.getCliente().getViaje().estadoActual()) == false) {
+        if (this.getCliente().getViaje() != null && this.validarEstadoDelViaje(this.getCliente().getViaje().estadoActual()) == false ) {
             throw new IllegalStateException(
                 "No se puede efectuar el cambio de rol dado que el cliente tiene un viaje activo"
             );

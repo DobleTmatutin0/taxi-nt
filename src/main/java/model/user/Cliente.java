@@ -13,6 +13,10 @@ public class Cliente {
     // ###############################
 
     public Viaje getViaje() {
+        if (viajes.isEmpty()) {
+            return null;
+        }
+
         return viajes.getLast();
     }
 
