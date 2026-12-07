@@ -3,6 +3,7 @@ package model.user;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.enumeration.EstadoViaje;
 import model.service.Viaje;
 
 public class Cliente {
@@ -35,6 +36,16 @@ public class Cliente {
     // ###############################
 
     public boolean enViaje() {
+        EstadoViaje result = this.getViaje().estadoActual();
+        if (result == EstadoViaje.SOLICITADO) {
+            return true;
+        }
+        if (result == EstadoViaje.ACEPTADO) {
+            return true;
+        }
+        if (result == EstadoViaje.INICIADO) {
+            return true;
+        }
 
         return false;
     }

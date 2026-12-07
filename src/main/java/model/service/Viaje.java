@@ -177,7 +177,12 @@ public class Viaje {
     }
 
     public EstadoViaje estadoActual() {
-        EstadoViaje result = this.getRegistrosViaje().getLast().getEstadoViaje();
+        List<RegistroViaje> registroViaje = this.getRegistrosViaje();
+        if (registroViaje.isEmpty()) {
+            return null;
+        }
+
+        EstadoViaje result = registroViaje.getLast().getEstadoViaje();
         return result;
     }
 

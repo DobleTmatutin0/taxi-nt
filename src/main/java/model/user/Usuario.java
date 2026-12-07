@@ -91,10 +91,10 @@ public class Usuario {
     }
 
     public void cambiarRolActivo(RolUsuario rolNuevo) {
-        if(rolNuevo == RolUsuario.CONDUCTOR) {
+        if(rolNuevo == RolUsuario.CONDUCTOR && rolActivo != RolUsuario.CONDUCTOR) {
             this.cambiarRolFromClienteToConductor(rolNuevo);
         }
-        if (rolNuevo == RolUsuario.CLIENTE) {
+        if (rolNuevo == RolUsuario.CLIENTE && rolActivo != RolUsuario.CLIENTE) {
             this.cambiarRolFromConductorToCliente(rolNuevo);
         }
     }
